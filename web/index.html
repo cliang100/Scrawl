@@ -9,13 +9,11 @@
 </head>
 <body>
     <div class="landing-container">
-        <!-- Logo -->
         <div class="logo-section">
             <h1 class="logo">🎨 Scrawl</h1>
             <p class="tagline">Draw, Guess, Laugh!</p>
         </div>
 
-        <!-- Character Creation -->
         <div class="character-card">
             <h2>Create Your Character</h2>
             
@@ -43,7 +41,6 @@
             </div>
         </div>
 
-        <!-- Room Actions -->
         <div class="room-actions">
             <button class="btn btn-play" id="playBtn">
                 <span class="btn-icon">🎮</span>
@@ -55,7 +52,6 @@
                 Create Private Room
             </button>
             
-            <!-- Hidden join UI (shown when Play clicked without invite) -->
             <div id="joinUI" class="join-ui hidden">
                 <input type="text" id="roomCode" aria-label="Room code" placeholder="Room code (6 chars)" maxlength="6" autocomplete="off">
                 <button class="btn btn-join" id="joinRoomBtn">
@@ -66,7 +62,6 @@
             </div>
         </div>
 
-        <!-- How to Play -->
         <div class="how-to-play">
             <h3>How to Play</h3>
             <div class="steps">
@@ -86,7 +81,6 @@
         </div>
     </div>
 
-    <!-- Notification Toast -->
     <div id="toast" class="toast hidden" role="status"></div>
 
     <script src="/static/js/config.js"></script>

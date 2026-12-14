@@ -1,6 +1,3 @@
-/* Scrawl - Modular CSS */
-/* Main entry point - imports all modules */
-
 @import url('base.css');
 @import url('layout.css');
 @import url('toolbar.css');

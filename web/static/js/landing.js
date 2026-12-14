@@ -1,11 +1,8 @@
-// Landing Page JavaScript
 let selectedAvatar = '🎨';
 let ws = null;
 
-// Invite link room code (from URL ?room=XYZ)
 let inviteRoomCode = null;
 
-// Initialize
 document.addEventListener('DOMContentLoaded', () => {
     setupAvatarSelection();
     checkForInviteLink();
@@ -13,7 +10,6 @@ document.addEventListener('DOMContentLoaded', () => {
     loadSavedData();
 });
 
-// Check for invite link in URL
 function checkForInviteLink() {
     const urlParams = new URLSearchParams(window.location.search);
     const roomCode = (urlParams.get('room') || '').toUpperCase();
@@ -24,7 +20,6 @@ function checkForInviteLink() {
     }
 }
 
-// Show invite UI when coming from invite link
 function showInviteUI(roomCode) {
     const banner = el('div', 'invite-banner');
     banner.append(
@@ -34,7 +29,6 @@ function showInviteUI(roomCode) {
     document.querySelector('.room-actions').prepend(banner);
 }
 
-// Avatar Selection
 function setupAvatarSelection() {
     const avatarOptions = document.querySelectorAll('.avatar-option');
     const selectedAvatarEl = document.getElementById('selectedAvatar');
@@ -50,7 +44,6 @@ function setupAvatarSelection() {
     });
 }
 
-// Room Actions
 function setupRoomActions() {
     const playBtn = document.getElementById('playBtn');
     const createBtn = document.getElementById('createRoomBtn');
@@ -60,7 +53,6 @@ function setupRoomActions() {
     const roomInput = document.getElementById('roomCode');
     const joinUI = document.getElementById('joinUI');
     
-    // Play button - join room (invite or show join UI)
     playBtn.addEventListener('click', () => {
         const name = nameInput.value.trim();
         if (!validateName(name)) return;
@@ -68,10 +60,8 @@ function setupRoomActions() {
         savePlayerData(name);
         
         if (inviteRoomCode) {
-            // Coming from invite link - join directly
             connectAndJoinRoom(name, inviteRoomCode);
         } else {
-            // Normal play - show join UI
             playBtn.classList.add('hidden');
             createBtn.classList.add('hidden');
             joinUI.classList.remove('hidden');
@@ -79,7 +69,6 @@ function setupRoomActions() {
         }
     });
     
-    // Create Private Room button
     createBtn.addEventListener('click', () => {
         const name = nameInput.value.trim();
         if (!validateName(name)) return;
@@ -88,7 +77,6 @@ function setupRoomActions() {
         connectAndCreateRoom(name);
     });
     
-    // Join button (from join UI)
     joinBtn.addEventListener('click', () => {
         const name = nameInput.value.trim();
         const roomCode = roomInput.value.trim().toUpperCase();
@@ -103,14 +91,12 @@ function setupRoomActions() {
         connectAndJoinRoom(name, roomCode);
     });
     
-    // Back button (return to main buttons)
     backBtn.addEventListener('click', () => {
         joinUI.classList.add('hidden');
         playBtn.classList.remove('hidden');
         createBtn.classList.remove('hidden');
     });
     
-    // Enter key support
     nameInput.addEventListener('keypress', (e) => {
         if (e.key === 'Enter') createBtn.click();
     });
@@ -153,7 +139,6 @@ function loadSavedData() {
         selectedAvatar = savedAvatar;
         document.getElementById('selectedAvatar').textContent = selectedAvatar;
         
-        // Update active state in grid
         document.querySelectorAll('.avatar-option').forEach(opt => {
             opt.classList.toggle('active', opt.dataset.avatar === savedAvatar);
         });

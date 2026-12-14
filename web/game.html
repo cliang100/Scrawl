@@ -8,10 +8,8 @@
     <link rel="stylesheet" href="/static/css/lobby-overlay.css">
 </head>
 <body>
-    <!-- Game Title -->
      <h1 class="game-title">Scrawl</h1>
 
-    <!-- Top Bar -->
     <div class="top-bar">
         <div class="game-meta">
             <div class="meta-left">
@@ -28,18 +26,14 @@
         </div>
     </div>
 
-    <!-- Main Grid -->
     <div class="game-layout">
-        <!-- Left: Players -->
         <div class="left-sidebar">
             <div id="gamePlayerList"></div>
         </div>
 
-        <!-- Center: Canvas Area -->
         <div class="center-column">
             <canvas id="drawingCanvas"></canvas>
             
-            <!-- Lobby Overlay -->
             <div id="lobbyOverlay">
                 <div class="lobby-room-code" id="lobbyRoomCode">ROOM</div>
                 
@@ -162,11 +156,9 @@
             </div>
         </div>
 
-        <!-- Right: Chat -->
         <div class="right-sidebar">
             <div class="chat-container">
                 <div class="message-list" id="messageList" role="log">
-                    <!-- Messages go here -->
                 </div>
                 <div class="chat-input">
                     <input type="text" id="guessInput" aria-label="Guess" maxlength="100" autocomplete="off" placeholder="Type your guess here...">
